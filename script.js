@@ -12,12 +12,13 @@ const productCards = selectAll('[data-product]');
 const products = new Map(productCards.map(card => [card.dataset.product, {
   title: select('h3', card).textContent,
   price: Math.round(Number(card.dataset.price) * 100),
-  art: select('.art use', card).getAttribute('href'),
+  image: select('.product-photo', card).getAttribute('src'),
   tone: select('.product-media', card).classList.contains('tone-mint') ? 'tone-mint' : 'tone-peach',
   card
 }]));
 products.set('terra-bundle', {
-  title: 'Terra 120 Habitat Bundle', price: 49385, art: '#art-tank', tone: 'tone-peach'
+  title: 'Terra 120 Habitat Bundle', price: 49385,
+  image: products.get('terra-120').image, tone: 'tone-peach'
 });
 
 const species = new Map(selectAll('.species-card').map(card => [
@@ -159,11 +160,11 @@ function renderCart() {
   let count = 0;
   const lines = [];
   for (const [id, quantity] of cart) {
-    const { title, price, art, tone } = products.get(id);
+    const { title, price, image, tone } = products.get(id);
     count += quantity;
     subtotal += price * quantity;
     lines.push(`<article class="cart-item" data-cart-line="${id}">
-      <svg class="art ${tone}" aria-hidden="true"><use href="${art}"/></svg>
+      <img class="art product-photo ${tone}" src="${image}" width="72" height="72" alt="" decoding="async">
       <div><h3>${title}</h3><div class="quantity" aria-label="Quantity controls">
         <button class="icon-button" type="button" data-quantity="-1" aria-label="Decrease quantity for ${title}">${icon('minus')}</button>
         <span aria-label="Quantity ${quantity}">${quantity}</span>

@@ -158,10 +158,7 @@ h1 em, h2 em { color: var(--jade); font-weight: inherit; }
 .hero-figure { position: relative; isolation: isolate; width: min(100%, 40rem); margin-inline: auto; }
 .hero-arch { position: relative; isolation: isolate; overflow: hidden; min-width: 0; aspect-ratio: 1.17; border: var(--border) solid var(--line-dark); border-radius: var(--radius-arch); background: var(--jade-teal); }
 .hero-arch::before { position: absolute; z-index: -1; inset: 0; content: ''; background: radial-gradient(ellipse at 56% 43%, color-mix(in srgb, var(--jade) 20%, transparent) 10%, var(--forest) 93%); opacity: .8; }
-.hero-contour { position: absolute; z-index: -1; inset: 5% 5% 0; border: var(--border) solid var(--line-dark); border-bottom: 0; border-radius: var(--radius-arch); }
-.hero-contour::before, .hero-contour::after { position: absolute; inset: 5% 6% 0; content: ''; border: inherit; border-radius: inherit; }
-.hero-contour::after { inset: 10% 12% 0; }
-.hero-tank { position: absolute; width: 109%; height: 83%; left: -4%; bottom: 2%; }
+.hero-tank { position: absolute; inset: 0; object-fit: cover; object-position: center 68%; }
 .spec-chip { position: absolute; display: inline-flex; align-items: center; gap: var(--s-1); min-height: var(--s-7); padding: var(--s-1) var(--s-2); border: var(--border) solid var(--line-dark); border-radius: var(--radius-small); background: var(--forest); color: var(--cream); font-size: var(--micro); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .spec-chip .icon { color: var(--lime); width: var(--s-4); height: var(--s-4); }
 .basking-chip { top: 26%; left: 0; }
@@ -197,7 +194,8 @@ h1 em, h2 em { color: var(--jade); font-weight: inherit; }
 .product-card { overflow: clip; display: flex; flex-direction: column; min-width: 0; padding: var(--s-2); border: var(--border) solid var(--line); border-radius: var(--radius-card); background: var(--cream); transition: transform var(--fast), box-shadow var(--fast); }
 .product-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
 .product-media { position: relative; isolation: isolate; display: grid; align-items: end; aspect-ratio: 1.09; overflow: hidden; background: var(--tile); border-radius: var(--radius-arch); }
-.product-media .art { max-height: 100%; position: absolute; inset: 0; }
+.product-photo { object-fit: contain; }
+.product-media .product-photo { position: absolute; inset: 0; }
 .badge { position: absolute; z-index: 1; inset: auto auto var(--s-2) var(--s-2); padding: var(--s-1) var(--s-2); border-radius: var(--radius-pill); color: var(--forest); font-size: var(--micro); font-weight: 700; line-height: 1.35; }
 .badge-bestseller { background: var(--forest); color: var(--lime); }
 .badge-sale { background: var(--orange); }
@@ -234,10 +232,10 @@ h1 em, h2 em { color: var(--jade); font-weight: inherit; }
 .bundle-total del { margin-right: var(--s-2); font-weight: 400; }
 .bundle-art { display: grid; position: relative; overflow: hidden; background: var(--tile); border-radius: var(--radius-arch); border: var(--border) solid var(--line); padding: var(--s-7) var(--s-4) var(--s-5); }
 .bundle-art > .badge { position: static; justify-self: center; margin-top: var(--s-2); }
-.bundle-tank { aspect-ratio: 680 / 400; }
+.bundle-tank { aspect-ratio: 680 / 400; height: auto; padding-inline: 5%; object-fit: cover; }
 .bundle-parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); }
 .bundle-parts div { display: grid; text-align: center; border: var(--border) solid var(--line); border-radius: var(--radius-card); background: var(--cream); padding: var(--s-1) var(--s-2) var(--s-2); font-size: var(--spec); font-weight: 600; }
-.bundle-parts .art { aspect-ratio: 1.65; }
+.bundle-parts .product-photo { height: auto; aspect-ratio: 1.65; }
 .bioactive { background: var(--mint); }
 .bioactive-figure { order: 2; }
 .bioactive-image { overflow: hidden; border: var(--border) solid var(--line); border-radius: var(--radius-arch); aspect-ratio: 1.2; background: var(--forest); }
